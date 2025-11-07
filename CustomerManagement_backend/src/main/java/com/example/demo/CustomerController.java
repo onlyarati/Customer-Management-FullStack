@@ -3,7 +3,9 @@ package com.example.demo;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,11 +16,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.demo.security.User;
+import com.example.demo.security.UserRepository;
+
 @RestController
 @RequestMapping("/api/customers")
 @CrossOrigin(origins="http://localhost:3000")
 public class CustomerController {
 
+	@Autowired
+    private UserRepository userRepository;
+	@Autowired
+    private CustomerRepository customerRepository;
 	private final CustomerService service;
 	public CustomerController(CustomerService service) {
         this.service = service;
@@ -31,11 +40,22 @@ public class CustomerController {
 		return ResponseEntity.ok(saved);
 	}
 	
-	//read one
-	@GetMapping("/{id}")
-	public Optional<Customer> getCustomerById(@PathVariable Long id){
-		return service.findById(id);
+	@GetMapping("/customers")
+	public ResponseEntity<?> getCustomers(Authentication auth) {
+	    String username = auth.getName();
+	    User loggedUser = userRepository.findByUsername(username).get();
+
+	    if (loggedUser.getRole().equals("ROLE_ADMIN")) {
+	        // Admin → view all customers
+	        return ResponseEntity.ok(customerRepository.findAll());
+	    } else {
+	        // Customer → view only own data
+	        return ResponseEntity.ok(
+	                customerRepository.findByUser(loggedUser)
+	        );
+	    }
 	}
+
 	
 	// READ ALL
     @GetMapping
