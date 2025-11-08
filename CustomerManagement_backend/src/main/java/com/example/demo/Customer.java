@@ -2,6 +2,7 @@ package com.example.demo;
 
 import jakarta.persistence.*;
 import com.example.demo.security.User;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 @Entity
 @Table(name="customers")
@@ -16,9 +17,12 @@ public class Customer {
     private String phone;
 
     // 🔗 Link to User table
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "user_id", referencedColumnName = "id")
+    @JsonManagedReference
     private User user;
+
+
 
     // Constructors
     public Customer() {}

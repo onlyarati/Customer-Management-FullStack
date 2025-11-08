@@ -2,6 +2,7 @@ package com.example.demo.security;
 
 import jakarta.persistence.*;
 import com.example.demo.Customer;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 @Table(name = "users")
@@ -16,6 +17,7 @@ public class User {
 
     // 🔗 One-to-One mapping to Customer
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @JsonBackReference   // ✅ Prevent recursion back to Customer
     private Customer customer;
 
     // Getters & Setters
