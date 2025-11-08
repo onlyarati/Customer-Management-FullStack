@@ -1,0 +1,32 @@
+# ===== FRONTEND (React / Vite) =====
+customer_frontend/node_modules/
+customer_frontend/dist/
+customer_frontend/dist-ssr/
+customer_frontend/*.local
+customer_frontend/.env
+customer_frontend/.vscode/
+customer_frontend/.idea/
+customer_frontend/.DS_Store
+customer_frontend/*.log
+
+# ===== BACKEND (Spring Boot / Maven) =====
+CustomerManagement_backend/target/
+CustomerManagement_backend/.classpath
+CustomerManagement_backend/.project
+CustomerManagement_backend/.settings/
+CustomerManagement_backend/.vscode/
+CustomerManagement_backend/.idea/
+CustomerManagement_backend/.DS_Store
+CustomerManagement_backend/*.log
+CustomerManagement_backend/*.iml
+CustomerManagement_backend/.mvn/
+CustomerManagement_backend/mvnw
+CustomerManagement_backend/mvnw.cmd
+CustomerManagement_backend/application.properties
+CustomerManagement_backend/application.yml
+
+# ===== General =====
+*.log
+.DS_Store
+.env
+*.local
